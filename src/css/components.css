@@ -1,0 +1,1076 @@
+/* ============================================================
+ * components.css — 全セクション + ユーティリティ
+ * ------------------------------------------------------------
+ * 構成（上から順）:
+ *   1. Topbar（グローバルナビ）
+ *   2. Hero（スライダー）
+ *   3. Section base（セクション共通）
+ *   4. About
+ *   5. Wellness
+ *   6. Seasons（背景画像クラス含む — A-5 で外出しした）
+ *   7. Tours（旅の例）
+ *   8. Testimonials
+ *   9. Partners
+ *  10. Process
+ *  11. FAQ
+ *  12. CTA
+ *  13. Footer
+ *  14. Reveal（スクロール演出ユーティリティ）
+ * ============================================================ */
+
+/* ---------- 1. Topbar ---------- */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 48px;
+  background: linear-gradient(to bottom, rgba(15, 42, 54, .7), rgba(15, 42, 54, 0));
+  transition: all .4s ease;
+}
+.topbar.scrolled {
+  background: rgba(246, 250, 251, .94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 48px;
+}
+.topbar.scrolled .nav a,
+.topbar.scrolled .brand .en,
+.topbar.scrolled .brand .jp,
+.topbar.scrolled .lang span {
+  color: var(--ink);
+  text-shadow: none;
+}
+.topbar.scrolled .brand .en { color: var(--sky-deep) }
+.topbar.scrolled .lang .active { color: var(--gold) }
+.topbar.scrolled .nav a:hover { color: var(--gold) }
+.brand { display: flex; flex-direction: column; line-height: 1.1 }
+.brand .en {
+  font-family: var(--serif-en); font-size: 18px; font-weight: 500;
+  letter-spacing: .32em; color: #fff; transition: color .4s;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+}
+.brand .jp {
+  font-family: var(--serif-jp); font-size: 11px;
+  letter-spacing: .4em; color: #fff;
+  margin-top: 4px; transition: color .4s;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+}
+.nav { display: flex; align-items: center; gap: 36px }
+.nav a {
+  color: #fff; text-decoration: none;
+  font-size: 12px; letter-spacing: .32em;
+  font-family: var(--serif-jp); font-weight: 500;
+  transition: color .3s;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+}
+.nav a:hover { color: var(--gold-soft) }
+.lang {
+  font-family: var(--serif-en); font-size: 13px;
+  letter-spacing: .3em;
+  padding-left: 30px; border-left: 1px solid rgba(255, 255, 255, .3);
+  cursor: pointer;
+}
+.lang span { color: rgba(255, 255, 255, .6); margin: 0 6px; transition: color .4s }
+.lang .active { color: var(--gold-soft) }
+
+/* ---------- 2. Hero ---------- */
+.hero {
+  position: relative; height: 100vh; min-height: 720px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-slides { position: absolute; inset: 0; z-index: 0 }
+.hero-slide {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  opacity: 0;
+  transition: opacity 1.6s cubic-bezier(.4, .1, .3, 1), transform 8s ease-out;
+  transform: scale(1.02);
+}
+.hero-slide.active {
+  opacity: 1;
+  transform: scale(1.08); /* ゆっくりズーム（Ken Burns効果） */
+}
+/* グラデーションオーバーレイ（上下＋中央ビネット重ね） */
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgba(15, 42, 54, .55) 0%, rgba(15, 42, 54, .15) 55%, transparent 80%),
+    linear-gradient(180deg, rgba(15, 42, 54, .55) 0%, rgba(15, 42, 54, .25) 35%, rgba(15, 42, 54, .7) 100%);
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .14 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: .5; mix-blend-mode: overlay;
+}
+/* Hero 下端のフェード — 次セクション (var(--bg)) になじませる
+ *  - backdrop-filter: blur で背景画像を滑らかに
+ *  - linear-gradient: 透明 → bg 色へ多段グラデーション（ease-in 風）
+ *  - mask-image: 鋭い段差を避けるため細かく多段化（ease-in-out 風）
+ *  - 高さを 320px に拡張し、最後の 25% は完全に bg 色（境界バンド回避）
+ *  Safari 対応で -webkit-backdrop-filter / -webkit-mask-image を併記
+ */
+.hero::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 320px; z-index: 2; pointer-events: none;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: linear-gradient(to bottom,
+    rgba(246, 250, 251, 0)    0%,
+    rgba(246, 250, 251, 0.15) 20%,
+    rgba(246, 250, 251, 0.45) 45%,
+    rgba(246, 250, 251, 0.80) 70%,
+    var(--bg)                 90%,
+    var(--bg)                 100%);
+  -webkit-mask-image: linear-gradient(to bottom,
+    rgba(0, 0, 0, 0)    0%,
+    rgba(0, 0, 0, 0.08) 12%,
+    rgba(0, 0, 0, 0.28) 28%,
+    rgba(0, 0, 0, 0.55) 50%,
+    rgba(0, 0, 0, 0.82) 72%,
+    rgba(0, 0, 0, 0.96) 88%,
+    #000                100%);
+          mask-image: linear-gradient(to bottom,
+    rgba(0, 0, 0, 0)    0%,
+    rgba(0, 0, 0, 0.08) 12%,
+    rgba(0, 0, 0, 0.28) 28%,
+    rgba(0, 0, 0, 0.55) 50%,
+    rgba(0, 0, 0, 0.82) 72%,
+    rgba(0, 0, 0, 0.96) 88%,
+    #000                100%);
+}
+.hero-indicators {
+  position: absolute; bottom: 36px; right: 48px; z-index: 3;
+  display: flex; gap: 14px; align-items: center;
+}
+.hero-indicator {
+  width: 42px; height: 1px; background: rgba(255, 255, 255, .35);
+  cursor: pointer; border: none; padding: 0;
+  position: relative; overflow: hidden;
+  transition: background .4s ease;
+}
+.hero-indicator::after {
+  content: ""; position: absolute; top: 0; left: 0; height: 100%; width: 0;
+  background: var(--gold-soft);
+  transition: width .3s ease;
+}
+.hero-indicator.active::after {
+  width: 100%;
+  transition: width 6s linear; /* 自動再生時間 */
+}
+.hero-indicator:hover { background: rgba(255, 255, 255, .6) }
+.hero-counter {
+  position: absolute; bottom: 36px; left: 48px; z-index: 3;
+  font-family: var(--serif-en); font-size: 12px;
+  color: #fff; letter-spacing: .3em; font-weight: 500;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .6);
+}
+.hero-counter .current { color: var(--gold-soft); font-size: 14px }
+.hero-counter .sep { margin: 0 8px; color: rgba(255, 255, 255, .6) }
+.hero-inner {
+  position: relative; z-index: 2; text-align: center;
+  padding: 0 32px; max-width: 1100px; color: #fff;
+}
+.hero-eyebrow {
+  font-family: var(--serif-en); font-size: 13px; letter-spacing: .55em;
+  color: var(--gold-soft); text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 18px;
+  margin-bottom: 38px; font-weight: 500;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .6);
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ""; width: 46px; height: 1px; background: var(--gold-soft);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .5);
+}
+.hero-title {
+  font-family: var(--serif-jp); font-weight: 400;
+  font-size: clamp(28px, 4.6vw, 56px);
+  line-height: 1.55; letter-spacing: .18em; color: #fff;
+  margin-bottom: 32px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, .5), 0 4px 24px rgba(0, 0, 0, .6);
+}
+.hero-title .accent { color: var(--gold-soft); font-weight: 500 }
+.hero-en {
+  font-family: var(--serif-en-italic); font-style: italic; font-weight: 400;
+  font-size: clamp(18px, 1.8vw, 26px); color: var(--gold-soft);
+  letter-spacing: .08em; margin-bottom: 48px;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .6);
+}
+.hero-sub {
+  max-width: 620px; margin: 0 auto 64px;
+  font-size: 14px; line-height: 2.1; color: #fff;
+  letter-spacing: .08em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, .6), 0 2px 16px rgba(0, 0, 0, .5);
+}
+.hero-scroll {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  font-family: var(--serif-en); font-size: 11px; letter-spacing: .5em;
+  color: var(--ink-soft); display: flex; flex-direction: column; align-items: center;
+  /* z-index: 3 で .hero::before（フェード, z:2）の上に出す。
+   * フェード上では背景が明るくなるため、文字色は --ink-soft に切替（白だと見えない） */
+  gap: 14px; z-index: 3; font-weight: 500;
+}
+.hero-scroll::after { background: linear-gradient(to bottom, var(--ink-soft), transparent) !important }
+.hero-scroll::after {
+  content: ""; width: 1px; height: 60px;
+  background: linear-gradient(to bottom, #fff, transparent);
+  animation: scrollLine 2.4s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0%   { transform: scaleY(.3); transform-origin: top }
+  50%  { transform: scaleY(1);  transform-origin: top }
+  51%  { transform: scaleY(1);  transform-origin: bottom }
+  100% { transform: scaleY(.3); transform-origin: bottom }
+}
+
+/* ---------- 3. Section base ---------- */
+section { padding: 140px 48px; position: relative }
+.container { max-width: 1240px; margin: 0 auto }
+.section-label {
+  display: flex; align-items: center; justify-content: center;
+  gap: 18px; margin-bottom: 20px;
+}
+.section-label .line { width: 40px; height: 1px; background: var(--gold) }
+.section-label .en {
+  font-family: var(--serif-en); font-size: 12px; letter-spacing: .5em;
+  font-weight: 500; color: var(--gold); text-transform: uppercase;
+}
+.section-title {
+  font-family: var(--serif-jp); font-weight: 300;
+  font-size: clamp(26px, 3.2vw, 40px);
+  text-align: center; letter-spacing: .16em; line-height: 1.6;
+  margin-bottom: 24px; color: var(--ink);
+}
+.section-lead {
+  text-align: center; max-width: 680px; margin: 0 auto 80px;
+  color: var(--ink-soft); font-size: 14px; line-height: 2.1;
+  letter-spacing: .06em;
+}
+
+/* ---------- 4. About ---------- */
+.about-more {
+  display: inline-flex; align-items: center; gap: 14px;
+  margin-top: 36px; padding-top: 24px;
+  border-top: 1px solid var(--line-gold);
+  font-family: var(--serif-jp); font-size: 13px; font-weight: 500;
+  letter-spacing: .22em; color: var(--gold);
+  text-decoration: none;
+  transition: gap .3s ease, color .3s ease;
+}
+.about-more:hover { gap: 22px; color: var(--gold-deep) }
+.about-more .arrow { font-family: var(--serif-en); font-size: 16px }
+.about { background: var(--bg); position: relative }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+.about-text h3 {
+  font-family: var(--serif-jp); font-weight: 400;
+  font-size: 28px; letter-spacing: .12em; line-height: 1.7;
+  margin-bottom: 32px; color: var(--ink);
+}
+.about-text h3 .gold { color: var(--gold) }
+.about-text p {
+  color: var(--ink-soft); font-size: 14px; line-height: 2.2;
+  margin-bottom: 20px; letter-spacing: .06em;
+}
+.about-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px; margin-top: 48px;
+  padding-top: 40px; border-top: 1px solid var(--line);
+}
+.stat .num {
+  font-family: var(--serif-en); font-size: 42px; font-weight: 400;
+  color: var(--gold); letter-spacing: .04em; line-height: 1;
+}
+.stat .num .small { font-size: 16px; margin-left: 4px; color: var(--sky-deep) }
+.stat .label {
+  font-size: 10.5px; color: var(--ink-mute);
+  letter-spacing: .25em; margin-top: 10px; font-weight: 500;
+}
+.about-visual {
+  position: relative; aspect-ratio: 4 / 5; overflow: hidden;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 30px 60px -20px rgba(15, 42, 54, .18), 0 0 0 8px rgba(255, 255, 255, .6);
+}
+.about-visual img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.4s cubic-bezier(.2, .7, .2, 1);
+}
+.about-visual:hover img { transform: scale(1.05) }
+.about-visual::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(15, 42, 54, .35));
+  pointer-events: none;
+}
+.about-visual-cap {
+  position: absolute; left: 32px; bottom: 28px; z-index: 2; color: #fff;
+}
+.about-visual-cap .en {
+  font-family: var(--serif-en-italic); font-style: italic;
+  font-size: 18px; letter-spacing: .06em;
+}
+.about-visual-cap .jp {
+  font-size: 11px; letter-spacing: .3em; margin-top: 4px;
+  color: var(--gold-soft);
+}
+
+/* ---------- 5. Wellness ---------- */
+.wellness {
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 50%, var(--bg) 100%);
+  position: relative;
+}
+.wellness::before {
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 1px; height: 80px; background: linear-gradient(to bottom, transparent, var(--gold));
+}
+.wellness-hero { text-align: center; margin-bottom: 80px }
+.wellness-hero .en-large {
+  font-family: var(--serif-en-italic); font-style: italic;
+  font-size: clamp(40px, 6vw, 84px); font-weight: 300;
+  color: var(--sky-deep); line-height: 1; letter-spacing: .02em;
+  opacity: .18; margin-bottom: -40px;
+}
+.wellness-grid,
+.services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px }
+.wellness-card,
+.service-card {
+  position: relative; background: #fff; border: 1px solid var(--line);
+  padding: 48px 44px; transition: all .5s ease; overflow: hidden;
+  box-shadow: 0 4px 20px -8px rgba(15, 42, 54, .06);
+  display: flex; flex-direction: column;
+}
+.wellness-card::before,
+.service-card::before {
+  content: ""; position: absolute; top: 0; left: 0;
+  width: 100%; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  opacity: 0; transition: opacity .5s;
+}
+.wellness-card:hover,
+.service-card:hover {
+  border-color: var(--line-gold); transform: translateY(-6px);
+  box-shadow: 0 30px 60px -20px rgba(61, 138, 164, .18);
+}
+.wellness-card:hover::before,
+.service-card:hover::before { opacity: 1 }
+.wellness-num,
+.service-num {
+  font-family: var(--serif-en); font-size: 14px; font-weight: 500;
+  color: var(--gold); letter-spacing: .4em; margin-bottom: 24px;
+}
+.wellness-card h3,
+.service-card h3 {
+  font-family: var(--serif-jp); font-weight: 500;
+  font-size: 24px; letter-spacing: .14em; line-height: 1.6;
+  margin-bottom: 8px; color: var(--ink);
+}
+.wellness-card .sub-en,
+.service-card .sub-en {
+  font-family: var(--serif-en-italic); font-style: italic;
+  color: var(--sky-deep); font-size: 15px; letter-spacing: .06em; margin-bottom: 24px;
+}
+.wellness-card p,
+.service-card p {
+  color: var(--ink-soft); font-size: 13.5px; line-height: 2.1;
+  letter-spacing: .05em; margin-bottom: 28px;
+}
+.wellness-card .features,
+.service-card .features {
+  list-style: none; padding-top: 24px; border-top: 1px solid var(--line);
+  margin-top: auto;
+}
+.wellness-card .features li,
+.service-card .features li {
+  font-size: 12.5px; color: var(--ink-soft);
+  letter-spacing: .08em; padding: 6px 0;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.wellness-card .features li::before,
+.service-card .features li::before {
+  content: ""; flex-shrink: 0; width: 5px; height: 5px;
+  background: var(--gold); margin-top: 9px; transform: rotate(45deg);
+}
+
+/* Card images — カード上部の画像（1 枚・横長 21:9 シネマスコープに統一）
+ * カードのパディングを越えて辺まで張り出させる。
+ * 差し替え時は --* クラスの background-image を更新するだけ。
+ */
+.wellness-card-images,
+.service-card-images {
+  display: block;
+  margin: -48px -44px 32px;
+}
+.wellness-card-image,
+.service-card-image {
+  background-size: cover; background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 21 / 9;
+}
+.wellness-card-image::after,
+.service-card-image::after {
+  content: attr(data-label);
+  position: absolute; left: 14px; bottom: 12px;
+  font-family: var(--serif-en); font-size: 9.5px;
+  color: rgba(255, 255, 255, .85); letter-spacing: .22em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .6);
+}
+/* TODO: 本番では assets/images/wellness-{kind}.jpg に差替（05_remaining_tasks.md 参照） */
+.wellness-card-image--regen-1 {
+  background-image: url('https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?auto=format&fit=crop&w=900&q=80');
+}
+.wellness-card-image--regen-2 {
+  background-image: url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80');
+}
+.wellness-card-image--health-1 {
+  background-image: url('https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=900&q=80');
+}
+.wellness-card-image--health-2 {
+  background-image: url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80');
+}
+.wellness-card-image--onsen-1 {
+  /* 木製浴場・ホットタブ（onsen-style wooden bath） */
+  background-image: url('https://images.unsplash.com/photo-1707327085506-c4f31c951a1a?auto=format&fit=crop&w=900&q=80');
+}
+.wellness-card-image--onsen-2 {
+  background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80');
+}
+.wellness-card-image--gastro-1 {
+  background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80');
+}
+.wellness-card-image--gastro-2 {
+  background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80');
+}
+
+/* Main page Service カード（4本柱）の画像
+ * 03 wellness は wellness 詳細ページの 01 と同じ写真で連続性を持たせる。
+ */
+.service-card-image--travel-1 {
+  background-image: url('https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=900&q=80');
+}
+.service-card-image--travel-2 {
+  background-image: url('https://images.unsplash.com/photo-1521336575822-6da63fb45455?auto=format&fit=crop&w=900&q=80');
+}
+.service-card-image--vip-1 {
+  background-image: url('https://images.unsplash.com/photo-1564013434775-f71db0030976?auto=format&fit=crop&w=900&q=80');
+}
+.service-card-image--vip-2 {
+  background-image: url('https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=900&q=80');
+}
+.service-card-image--wellness-1 {
+  background-image: url('https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?auto=format&fit=crop&w=900&q=80');
+}
+.service-card-image--wellness-2 {
+  background-image: url('https://images.unsplash.com/photo-1707327085506-c4f31c951a1a?auto=format&fit=crop&w=900&q=80');
+}
+.service-card-image--biz-1 {
+  background-image: url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=80');
+}
+.service-card-image--biz-2 {
+  background-image: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80');
+}
+
+/* Service カード固有 — 詳細ページへの導線 */
+.service-card .more-link {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 24px;
+  font-family: var(--serif-en); font-size: 12px; font-weight: 500;
+  letter-spacing: .32em; color: var(--gold);
+  text-decoration: none; text-transform: uppercase;
+  padding-top: 20px; border-top: 1px solid var(--line-gold);
+  transition: all .3s ease;
+}
+.service-card .more-link:hover { color: var(--gold-deep); gap: 14px }
+.service-card .more-link .arrow { font-size: 14px }
+
+/* ---------- 6. Seasons ----------
+ * 背景画像は本ファイル内で BEM 風のモディファイアクラスとして管理。
+ * 差し替え時は本ファイル中の .season-img--{spring|summer|autumn|winter} の
+ * background-image URL を 1 か所ずつ書き換えるだけで済む。
+ * 残タスク 05_remaining_tasks.md「Seasons セクションの実写真」参照。
+ */
+.seasons { background: var(--bg) }
+.seasons-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.season {
+  position: relative; padding: 48px 32px;
+  border-right: 1px solid var(--line);
+  transition: all .5s ease; cursor: pointer;
+  overflow: hidden;
+  background: #fff;
+}
+.season:last-child { border-right: none }
+.season-img {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  opacity: 0; transition: opacity .6s ease;
+}
+/* TODO: 本番では assets/images/seasons-{spring|summer|autumn|winter}.jpg に差替 */
+.season-img--spring { background-image: url('https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=1200&q=80') }
+.season-img--summer { background-image: url('https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1200&q=80') }
+.season-img--autumn { background-image: url('https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=1200&q=80') }
+.season-img--winter { background-image: url('https://images.unsplash.com/photo-1551524559-8af4e6624178?auto=format&fit=crop&w=1200&q=80') }
+.season::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(15, 42, 54, .1), rgba(15, 42, 54, .7));
+  opacity: 0; transition: opacity .6s ease;
+}
+.season:hover .season-img { opacity: 1 }
+.season:hover::after { opacity: 1 }
+.season:hover .season-content * { color: #fff }
+.season:hover .season-en { color: var(--gold-soft) }
+.season:hover .season-num { color: var(--gold-soft) }
+.season-content {
+  position: relative; z-index: 2;
+  transition: all .5s ease;
+  min-height: 320px; display: flex; flex-direction: column;
+}
+.season-num {
+  font-family: var(--serif-en); font-size: 13px; font-weight: 500;
+  color: var(--gold); letter-spacing: .4em; margin-bottom: 24px;
+  transition: color .5s;
+}
+.season-en {
+  font-family: var(--serif-en-italic); font-style: italic;
+  font-size: 32px; color: var(--sky-deep);
+  letter-spacing: .04em; margin-bottom: 8px; font-weight: 300;
+  transition: color .5s;
+}
+.season-jp {
+  font-family: var(--serif-jp); font-weight: 500;
+  font-size: 18px; letter-spacing: .18em; color: var(--ink);
+  margin-bottom: 24px; transition: color .5s;
+}
+.season-desc {
+  font-size: 12.5px; line-height: 2; color: var(--ink-soft);
+  letter-spacing: .05em; margin-bottom: 24px; flex-grow: 1;
+  transition: color .5s;
+}
+.season-tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding-top: 20px; border-top: 1px solid var(--line);
+  transition: border-color .5s;
+}
+.season:hover .season-tags { border-color: rgba(255, 255, 255, .3) }
+.season-tag {
+  font-size: 10.5px; letter-spacing: .18em; color: var(--ink-mute);
+  transition: color .5s;
+}
+.season-tag::before { content: "#"; color: var(--gold); margin-right: 2px }
+
+/* ---------- 7. Tour Examples ---------- */
+.tours { background: var(--bg-2) }
+.tours-list { display: flex; flex-direction: column; gap: 0 }
+.tour-item {
+  display: grid; grid-template-columns: 120px 1fr 1fr 180px;
+  gap: 48px; align-items: center; padding: 48px 0;
+  border-top: 1px solid var(--line);
+  transition: all .4s ease; cursor: pointer;
+}
+.tour-item:last-child { border-bottom: 1px solid var(--line) }
+.tour-item:hover {
+  padding-left: 24px;
+  background: linear-gradient(to right, rgba(126, 192, 214, .08), transparent 60%);
+}
+.tour-num {
+  font-family: var(--serif-en); font-size: 42px;
+  color: var(--gold); font-weight: 400; letter-spacing: .04em;
+}
+.tour-name h3 {
+  font-family: var(--serif-jp); font-weight: 500;
+  font-size: 22px; letter-spacing: .14em; line-height: 1.5;
+  margin-bottom: 8px; color: var(--ink);
+}
+.tour-name .en {
+  font-family: var(--serif-en-italic); font-style: italic;
+  color: var(--sky-deep); font-size: 14px; letter-spacing: .06em;
+}
+.tour-desc {
+  color: var(--ink-soft); font-size: 13px; line-height: 2; letter-spacing: .06em;
+}
+.tour-meta { text-align: right }
+.tour-meta .price-label {
+  font-family: var(--serif-en); font-size: 10px; font-weight: 500;
+  letter-spacing: .4em; color: var(--ink-mute); margin-bottom: 8px;
+}
+.tour-meta .price {
+  font-family: var(--serif-en); font-size: 24px;
+  color: var(--gold); font-weight: 500; letter-spacing: .04em;
+}
+.tour-meta .price .small { font-size: 12px; color: var(--ink-mute); margin-left: 4px }
+.tour-meta .nights {
+  font-size: 11px; color: var(--sky-deep);
+  letter-spacing: .2em; margin-top: 6px; font-weight: 500;
+}
+
+/* ---------- 8. Testimonials ---------- */
+.testimonials {
+  background: linear-gradient(180deg, var(--bg-2), var(--bg-3));
+  position: relative;
+}
+.testimonials::before {
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 1px; height: 60px; background: linear-gradient(to bottom, transparent, var(--gold));
+}
+.quote-mark {
+  font-family: var(--serif-en); font-size: 120px;
+  color: var(--gold); opacity: .2; line-height: 1;
+  text-align: center; margin-bottom: -20px; font-weight: 400;
+}
+.testi-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+  margin-top: 60px;
+}
+.testi-card {
+  background: #fff; padding: 44px 36px;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 20px -8px rgba(15, 42, 54, .08);
+  display: flex; flex-direction: column;
+  transition: all .4s ease;
+}
+.testi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 50px -20px rgba(61, 138, 164, .18);
+  border-color: var(--line-gold);
+}
+.testi-stars {
+  color: var(--gold); font-size: 14px; letter-spacing: .2em;
+  margin-bottom: 20px;
+}
+.testi-text {
+  font-size: 14px; line-height: 2.1; color: var(--ink);
+  letter-spacing: .04em; margin-bottom: 32px; flex-grow: 1;
+  font-weight: 300;
+}
+.testi-author {
+  padding-top: 24px; border-top: 1px solid var(--line);
+}
+.testi-author .name {
+  font-family: var(--serif-jp); font-weight: 500;
+  font-size: 14px; letter-spacing: .14em; color: var(--ink);
+  margin-bottom: 6px;
+}
+.testi-author .meta {
+  font-size: 11px; color: var(--ink-mute);
+  letter-spacing: .16em;
+}
+.testi-author .program {
+  display: inline-block; margin-top: 10px; padding: 4px 12px;
+  font-size: 10px; letter-spacing: .2em;
+  color: var(--gold); border: 1px solid var(--line-gold);
+  background: rgba(184, 146, 61, .04);
+}
+
+/* ---------- 9. Partners ---------- */
+.partners {
+  background: var(--bg);
+  padding: 100px 48px;
+}
+.partners-intro { text-align: center; margin-bottom: 60px }
+.partners-categories {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+.partner-cat h4 {
+  font-family: var(--serif-en); font-size: 11px; font-weight: 500;
+  letter-spacing: .4em; color: var(--gold);
+  text-align: center; margin-bottom: 8px;
+}
+.partner-cat .jp-label {
+  font-family: var(--serif-jp); font-size: 13px; font-weight: 400;
+  letter-spacing: .2em; color: var(--ink-soft);
+  text-align: center; margin-bottom: 32px;
+  padding-bottom: 20px; border-bottom: 1px solid var(--line);
+}
+.partner-list {
+  list-style: none; display: flex; flex-direction: column; gap: 14px;
+}
+.partner-list li {
+  font-family: var(--serif-jp); font-size: 13px;
+  color: var(--ink); letter-spacing: .08em;
+  padding: 14px 20px;
+  background: #fff; border: 1px solid var(--line);
+  text-align: center;
+  transition: all .3s ease;
+}
+.partner-list li:hover {
+  border-color: var(--line-gold);
+  background: linear-gradient(to right, rgba(184, 146, 61, .04), rgba(126, 192, 214, .04));
+}
+.partner-list li .en {
+  font-family: var(--serif-en-italic); font-style: italic;
+  font-size: 11px; color: var(--sky-deep);
+  display: block; margin-top: 2px; letter-spacing: .06em;
+}
+.partner-note {
+  text-align: center; margin-top: 48px;
+  font-size: 11px; color: var(--ink-mute); letter-spacing: .16em;
+}
+
+/* ---------- 10. Process ---------- */
+.process {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.process-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
+  margin-top: 60px; position: relative;
+}
+.process-grid::before {
+  content: ""; position: absolute; top: 36px; left: 8%; right: 8%;
+  height: 1px; background: var(--line-strong);
+}
+.process-step { text-align: center; padding: 0 16px; position: relative }
+.step-num {
+  width: 72px; height: 72px; margin: 0 auto 28px;
+  border: 1px solid var(--gold); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif-en); font-size: 22px;
+  color: var(--gold); font-weight: 500;
+  background: var(--bg-2); position: relative; z-index: 1;
+}
+.process-step h4 {
+  font-family: var(--serif-jp); font-weight: 500;
+  font-size: 15px; letter-spacing: .14em;
+  margin-bottom: 14px; color: var(--ink);
+}
+.process-step p {
+  font-size: 12px; color: var(--ink-soft);
+  line-height: 1.9; letter-spacing: .05em;
+}
+
+/* ---------- 11. FAQ ---------- */
+.faq { background: var(--bg) }
+.faq-list {
+  max-width: 880px; margin: 0 auto;
+  border-top: 1px solid var(--line);
+}
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+.faq-q {
+  width: 100%; text-align: left; background: none; border: none;
+  padding: 32px 0; cursor: pointer;
+  display: flex; align-items: flex-start; gap: 24px;
+  font-family: var(--serif-jp); font-size: 15px;
+  letter-spacing: .1em; color: var(--ink); font-weight: 400;
+  transition: color .3s;
+}
+.faq-q:hover { color: var(--gold) }
+.faq-q .q-mark {
+  font-family: var(--serif-en); font-size: 20px; font-weight: 500;
+  color: var(--gold); letter-spacing: .04em; line-height: 1;
+  flex-shrink: 0; margin-top: 2px;
+}
+.faq-q .q-text { flex-grow: 1; line-height: 1.6 }
+.faq-q .q-toggle {
+  width: 24px; height: 24px; flex-shrink: 0; position: relative;
+  transition: transform .4s ease;
+}
+.faq-q .q-toggle::before,
+.faq-q .q-toggle::after {
+  content: ""; position: absolute; top: 50%; left: 50%;
+  background: var(--gold); transition: all .4s ease;
+}
+.faq-q .q-toggle::before {
+  width: 14px; height: 1px; transform: translate(-50%, -50%);
+}
+.faq-q .q-toggle::after {
+  width: 1px; height: 14px; transform: translate(-50%, -50%);
+}
+.faq-item.open .q-toggle::after { transform: translate(-50%, -50%) rotate(90deg); opacity: 0 }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height .5s cubic-bezier(.2, .7, .2, 1);
+}
+.faq-item.open .faq-a { max-height: 400px }
+.faq-a-inner {
+  padding: 0 0 32px 44px;
+  font-size: 13.5px; line-height: 2.1; color: var(--ink-soft);
+  letter-spacing: .05em;
+}
+.faq-a-inner strong { color: var(--ink); font-weight: 500 }
+
+/* ---------- 12. CTA ---------- */
+.cta {
+  background:
+    linear-gradient(135deg, rgba(126, 192, 214, .18), rgba(184, 146, 61, .06) 50%, transparent),
+    var(--bg);
+  position: relative; overflow: hidden;
+}
+.cta::before {
+  content: ""; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140%; height: 140%;
+  background: radial-gradient(ellipse at center, rgba(126, 192, 214, .18), transparent 50%);
+  pointer-events: none;
+}
+.cta-inner {
+  position: relative; text-align: center;
+  max-width: 760px; margin: 0 auto;
+}
+.cta-en {
+  font-family: var(--serif-en-italic); font-style: italic;
+  font-size: clamp(28px, 3.4vw, 42px);
+  color: var(--sky-deep); font-weight: 300;
+  letter-spacing: .04em; margin-bottom: 24px;
+}
+.cta h2 {
+  font-family: var(--serif-jp); font-weight: 300;
+  font-size: clamp(22px, 2.6vw, 32px);
+  letter-spacing: .16em; line-height: 1.7;
+  margin-bottom: 48px; color: var(--ink);
+}
+.btn-row {
+  display: flex; gap: 24px; justify-content: center;
+  flex-wrap: wrap; margin-top: 32px;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 20px 48px;
+  font-family: var(--serif-jp); font-size: 13px;
+  letter-spacing: .32em; font-weight: 500; text-decoration: none;
+  border: 1px solid var(--gold); color: var(--gold);
+  background: #fff; transition: all .4s ease; cursor: pointer;
+}
+.btn:hover { background: var(--gold); color: #fff }
+.btn.primary { background: var(--gold); color: #fff }
+.btn.primary:hover { background: var(--gold-deep); border-color: var(--gold-deep) }
+.btn .arrow { font-family: var(--serif-en); font-size: 16px }
+
+/* ---------- 13. Footer ---------- */
+.footer { background: #0f2a36; padding: 80px 48px 40px; color: #fff }
+.footer-grid {
+  max-width: 1240px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px; margin-bottom: 60px;
+}
+.footer-brand .en {
+  font-family: var(--serif-en); font-size: 22px; font-weight: 500;
+  color: var(--gold-soft); letter-spacing: .3em; margin-bottom: 8px;
+}
+.footer-brand .jp {
+  font-size: 13px; color: rgba(255, 255, 255, .85);
+  letter-spacing: .2em; margin-bottom: 24px;
+}
+.footer-brand .addr {
+  font-size: 12px; color: rgba(255, 255, 255, .55);
+  line-height: 2; letter-spacing: .06em;
+}
+.footer-col h5 {
+  font-family: var(--serif-en); font-size: 11px; font-weight: 500;
+  letter-spacing: .4em; color: var(--gold-soft); margin-bottom: 24px;
+}
+.footer-col ul { list-style: none }
+.footer-col li { margin-bottom: 12px }
+.footer-col a {
+  font-size: 12px; color: rgba(255, 255, 255, .7);
+  text-decoration: none; letter-spacing: .1em; transition: color .3s;
+}
+.footer-col a:hover { color: var(--gold-soft) }
+.footer-bottom {
+  max-width: 1240px; margin: 0 auto;
+  padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, .12);
+  display: flex; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-bottom span {
+  font-size: 11px; color: rgba(255, 255, 255, .4); letter-spacing: .16em;
+}
+
+/* ---------- 14. Reveal（スクロール演出） ---------- */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 1.2s cubic-bezier(.2, .7, .2, 1) }
+.reveal.in { opacity: 1; transform: translateY(0) }
+
+/* ---------- 15. MIRACLINIC（中核医療パートナー — wellness/index.html 専用） ----------
+ * 通常のカード群とは別格のフィーチャー扱い。
+ * 上下スカイトーン背景 + 1240px ワイドレイアウト + 横長クリニック写真 +
+ * 治療メニュー pill タグ + 詳細ファクトリスト + 公式サイトCTAボタン。
+ * ============================================================ */
+.mira { background: var(--bg-2); padding: 140px 48px; position: relative }
+.mira-inner { max-width: 1240px; margin: 0 auto }
+
+.mira-header { text-align: center; margin-bottom: 56px }
+.mira-eyebrow {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-family: var(--serif-en); font-size: 11px; font-weight: 500;
+  letter-spacing: .5em; color: var(--gold);
+  text-transform: uppercase; margin-bottom: 24px;
+}
+.mira-eyebrow::before, .mira-eyebrow::after {
+  content: ""; width: 32px; height: 1px; background: var(--gold);
+}
+.mira-title {
+  font-family: var(--serif-jp); font-weight: 400;
+  font-size: clamp(36px, 4.4vw, 54px);
+  letter-spacing: .14em; color: var(--ink); line-height: 1.3;
+  margin-bottom: 8px;
+}
+.mira-title .name-en {
+  display: block;
+  font-family: var(--serif-en); font-weight: 500;
+  font-size: clamp(22px, 2.4vw, 30px);
+  letter-spacing: .32em; color: var(--sky-deep);
+  margin-bottom: 14px;
+}
+.mira-sub {
+  font-family: var(--serif-en-italic); font-style: italic; font-weight: 400;
+  font-size: clamp(16px, 1.6vw, 20px);
+  color: var(--ink-soft); letter-spacing: .06em;
+}
+
+/* 装飾的なイタリック地に混ざる数字を読みやすくする helper
+   (例: "7つの検査・5つの再生医療・4つのコース") */
+.num-clean {
+  font-family: 'Cormorant Garamond', 'Noto Serif JP', serif;
+  font-style: normal; font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: .02em;
+  padding: 0 .06em;
+}
+
+.mira-lead {
+  max-width: 720px; margin: 32px auto 56px;
+  text-align: center; font-size: 14.5px; line-height: 2.1;
+  color: var(--ink-soft); letter-spacing: .06em;
+}
+
+/* mira-image — 2 列ギャラリー（左: 建物外観・右: 研究室）
+ * 子要素は .mira-image-cell に背景画像 + data-label を持つ */
+.mira-image {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  width: 100%; margin-bottom: 56px;
+}
+.mira-image-cell {
+  aspect-ratio: 16 / 10;
+  background-size: cover; background-position: center;
+  background-repeat: no-repeat;
+  position: relative; overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 60px -30px rgba(15, 42, 54, .25);
+}
+.mira-image-cell::after {
+  content: attr(data-label);
+  position: absolute; left: 22px; bottom: 18px;
+  font-family: var(--serif-en); font-size: 10.5px; font-weight: 500;
+  color: rgba(255, 255, 255, .92); letter-spacing: .3em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .6);
+}
+.mira-image-cell--building { background-image: url('../../assets/images/miraclinic-building.jpg') }
+.mira-image-cell--research { background-image: url('../../assets/images/miraclinic-lab-research.jpg') }
+
+.mira-grid {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px;
+  margin-bottom: 56px;
+}
+.mira-block h4 {
+  font-family: var(--serif-en); font-size: 11px; font-weight: 500;
+  letter-spacing: .4em; color: var(--gold); text-transform: uppercase;
+  padding-bottom: 14px; border-bottom: 1px solid var(--line-gold);
+  margin-bottom: 24px;
+}
+.mira-block .body-text {
+  font-size: 14px; line-height: 2.1; color: var(--ink-soft);
+  letter-spacing: .05em; margin-bottom: 24px;
+}
+
+.mira-treatments {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  list-style: none; padding: 0; margin: 0;
+}
+.mira-treatments li {
+  display: inline-block;
+  padding: 8px 16px;
+  background: rgba(184, 146, 61, .06);
+  border: 1px solid var(--line-gold);
+  font-family: var(--serif-jp); font-size: 12.5px;
+  color: var(--gold-deep); letter-spacing: .04em;
+  font-weight: 400;
+}
+
+.mira-facts dl {
+  display: grid; grid-template-columns: 96px 1fr;
+  gap: 14px 20px; margin: 0;
+}
+.mira-facts dt {
+  font-family: var(--serif-en); font-size: 10.5px; font-weight: 500;
+  letter-spacing: .26em; color: var(--ink-mute);
+  text-transform: uppercase; padding-top: 4px;
+}
+.mira-facts dd {
+  margin: 0; font-size: 13.5px; line-height: 1.85;
+  color: var(--ink); letter-spacing: .04em;
+}
+.mira-facts dd a { color: var(--sky-deep); text-decoration: none; transition: color .3s }
+.mira-facts dd a:hover { color: var(--gold) }
+
+.mira-cta {
+  text-align: center; padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.mira-cta-link {
+  display: inline-flex; align-items: center; gap: 16px;
+  padding: 18px 44px;
+  background: var(--ink); color: #fff;
+  font-family: var(--serif-jp); font-size: 13px;
+  letter-spacing: .28em; font-weight: 500;
+  text-decoration: none; border: 1px solid var(--ink);
+  transition: all .3s ease;
+}
+.mira-cta-link:hover {
+  background: var(--sky-deep); border-color: var(--sky-deep);
+}
+.mira-cta-link .arrow {
+  font-family: var(--serif-en); font-size: 16px; opacity: .9;
+}
+.mira-cta .note {
+  display: block; margin-top: 18px;
+  font-size: 11px; color: var(--ink-mute); letter-spacing: .14em;
+}
+
+@media (max-width: 980px) {
+  .mira { padding: 90px 24px }
+  .mira-grid { grid-template-columns: 1fr; gap: 40px }
+  .mira-image { grid-template-columns: 1fr; gap: 12px }
+  .mira-image-cell { aspect-ratio: 16 / 9 }
+}
+
+/* ---------- 16. Visa（医療滞在ビザ案内 — wellness/index.html 専用） ----------
+ * 役割明示と免責の重みを持たせるため、上下に金色の細罫＋中央寄せ
+ * ============================================================ */
+.visa { background: var(--bg-2) }
+.visa-block {
+  max-width: 920px; margin: 0 auto;
+  padding: 64px 56px; background: #fff;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  box-shadow: 0 4px 24px -8px rgba(15, 42, 54, .08);
+}
+.visa-block .role-badge {
+  display: inline-block; padding: 6px 18px;
+  font-family: var(--serif-en); font-size: 11px; font-weight: 500;
+  letter-spacing: .4em; color: var(--gold);
+  border: 1px solid var(--line-gold); margin-bottom: 28px;
+}
+.visa-block h3 {
+  font-family: var(--serif-jp); font-weight: 400;
+  font-size: 24px; letter-spacing: .14em; line-height: 1.7;
+  color: var(--ink); margin-bottom: 20px;
+}
+.visa-block p {
+  font-size: 14px; line-height: 2.1; color: var(--ink-soft);
+  letter-spacing: .05em; margin-bottom: 18px;
+}
+.visa-block .note {
+  margin-top: 32px; padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px; line-height: 1.95; color: var(--ink-mute);
+  letter-spacing: .04em;
+}
+.visa-block .note::before {
+  content: "※"; color: var(--gold); margin-right: 8px;
+}

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北海道信達株式会社 | 北海道に特化したオーダーメイド旅行</title>
+<meta name="description" content="北海道信達株式会社は、北海道に特化したオーダーメイド旅行の専門会社です。個人旅行・VIP旅行・医療ウェルネス・ビジネス支援まで、お客様お一人おひとりのご要望に合わせた旅を設計いたします。">
+
+<!-- 言語切替（hreflang は 02_sitemap.md 準拠。/en/ /zh/ ページは現在準備中） -->
+<link rel="alternate" hreflang="ja" href="/" />
+<link rel="alternate" hreflang="en" href="/en/" />
+<link rel="alternate" hreflang="zh" href="/zh/" />
+<link rel="alternate" hreflang="x-default" href="/" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Serif+JP:wght@200;300;400;500;600&family=Cormorant:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+
+<!-- Stylesheets — 読み込み順厳守: variables → reset → components → responsive -->
+<link rel="stylesheet" href="css/variables.css?v=2026-05-02c">
+<link rel="stylesheet" href="css/reset.css?v=2026-05-02c">
+<link rel="stylesheet" href="css/components.css?v=2026-05-02c">
+<link rel="stylesheet" href="css/responsive.css?v=2026-05-02c">
+<link rel="stylesheet" href="css/motion.css?v=2026-05-02c">
+
+<!-- Scripts — defer で DOM 構築後に実行（FAQ は本ページ未使用のため faq.js は不要） -->
+<script defer src="js/slider.js"></script>
+<script defer src="js/reveal.js"></script>
+<script defer src="js/motion.js"></script>
+</head>
+<body>
+
+<!-- ============== TOP BAR ============== -->
+<header class="topbar" id="topbar">
+  <div class="brand">
+    <span class="en">HOKKAIDO SHINTATSU</span>
+    <span class="jp">北 海 道 信 達</span>
+  </div>
+  <nav class="nav">
+    <a href="#about">ABOUT</a>
+    <a href="#services">SERVICES</a>
+    <a href="wellness/">WELLNESS</a>
+    <a href="#seasons">SEASONS</a>
+    <a href="#footer">CONTACT</a>
+  </nav>
+  <div class="lang">
+    <span class="active">JP</span><span>/</span><a href="en/" style="color:inherit;text-decoration:none">EN</a><span>/</span><a href="zh/" style="color:inherit;text-decoration:none">中</a>
+  </div>
+</header>
+
+<!-- ============== HERO ============== -->
+<section class="hero">
+  <!-- スライドショー（自動再生・クロスフェード）
+       6 枚で季節 + 北海道全域の表情を巡る:
+       01 富良野ラベンダー (夏)・02 神威岬 (海岸)・03 羊蹄山 (春・山)
+       04 小樽運河 (本社所在地・歴史)・05 冬の森 (冬)・06 知床 (世界自然遺産)
+       新規 3 枚は Unsplash 仮置き — 本番は assets/images/hero_NN_*.jpg に差替予定 -->
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image:url('../assets/images/hero_01_lavender.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('../assets/images/hero_02_kamui.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('../assets/images/hero_03_yotei.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1615522483192-9bd31a4ce8ef?auto=format&fit=crop&w=2400&q=80')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1610957386668-dd266c45734d?auto=format&fit=crop&w=2400&q=80')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1716128611979-9e888259d224?auto=format&fit=crop&w=2400&q=80')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow">PRIVATE JOURNEYS IN HOKKAIDO</div>
+    <h1 class="hero-title">
+      世界に<span class="accent">ひとつ</span>だけの<br>
+      貴方のための北海道
+    </h1>
+    <div class="hero-en">A journey crafted, never repeated.</div>
+    <p class="hero-sub">
+      決まりきったツアーでは届かない、北の大地の奥深く。<br>
+      お客様お一人おひとりのご希望から、旅をゼロから設えます。
+    </p>
+  </div>
+
+  <!-- スライドカウンター（左下） -->
+  <div class="hero-counter">
+    <span class="current" id="heroCurrent">01</span>
+    <span class="sep">/</span>
+    <span>06</span>
+  </div>
+
+  <!-- スライドインジケーター（右下） -->
+  <div class="hero-indicators" id="heroIndicators">
+    <button class="hero-indicator active" data-slide="0" aria-label="スライド1 富良野ラベンダー"></button>
+    <button class="hero-indicator" data-slide="1" aria-label="スライド2 神威岬"></button>
+    <button class="hero-indicator" data-slide="2" aria-label="スライド3 羊蹄山"></button>
+    <button class="hero-indicator" data-slide="3" aria-label="スライド4 小樽運河"></button>
+    <button class="hero-indicator" data-slide="4" aria-label="スライド5 冬の森"></button>
+    <button class="hero-indicator" data-slide="5" aria-label="スライド6 知床"></button>
+  </div>
+
+  <div class="hero-scroll"><span>SCROLL</span></div>
+</section>
+
+<!-- ============== ABOUT ============== -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="line"></span>
+      <span class="en">ABOUT US</span>
+      <span class="line"></span>
+    </div>
+    <h2 class="section-title reveal">画一的な旅では、満たされない。</h2>
+
+    <div class="about-grid" style="margin-top:80px">
+      <div class="about-text reveal">
+        <h3>
+          北海道を知り尽くした<br>
+          <span class="gold">プライベート・コンシェルジュ</span>
+        </h3>
+        <p>
+          北海道信達は、北海道に特化したオーダーメイド旅行の専門会社です。
+          一流の宿、信頼できるドライバー、地元の生産者、専門医療機関——
+          長年築いた北海道全域のネットワークから、貴方お一人のためだけのご体験を選び抜きます。
+        </p>
+
+        <div class="about-stats">
+          <div class="stat">
+            <div class="num">10<span class="small">+</span></div>
+            <div class="label">YEARS OF CRAFT</div>
+          </div>
+          <div class="stat">
+            <!-- ※ 数字は仮。実際の対応国・地域数に差し替え（05_remaining_tasks.md） -->
+            <div class="num">15<span class="small">+</span></div>
+            <div class="label">COUNTRIES SERVED</div>
+          </div>
+          <div class="stat">
+            <!-- ※ 数字は仮。実際の提携先数に差し替え -->
+            <div class="num">80<span class="small">+</span></div>
+            <div class="label">TRUSTED PARTNERS</div>
+          </div>
+        </div>
+
+        <a href="company/" class="about-more">
+          ごあいさつ・会社概要・沿革を見る <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <div class="about-visual reveal">
+        <img src="../assets/images/about_concierge.jpg" alt="森の中で深呼吸する女性 — 北海道のウェルネス">
+        <div class="about-visual-cap">
+          <div class="en">Wellness in Hokkaido</div>
+          <div class="jp">北 の 大 地 で 整 え る</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SERVICES 4本柱 ==============
+     hokkaido-stt.com の 4 サービス（旅行 / VIP / ビジネスマッチング / 通訳翻訳）を継承し、
+     ウェルネス・医療ツーリズムを 03 として加えた構成。
+     03 は専用ページ wellness/ への導線を持つ（more-link）。
+-->
+<section class="wellness" id="services">
+  <div class="container">
+    <div class="wellness-hero reveal">
+      <div class="en-large">Services</div>
+      <div class="section-label">
+        <span class="line"></span>
+        <span class="en">OUR SERVICES</span>
+        <span class="line"></span>
+      </div>
+      <h2 class="section-title">私たちのサービス</h2>
+      <p class="section-lead">
+        北海道全域のネットワークと十年以上の経験から、<br>
+        お客様のご要望に最も適したかたちをご提案いたします。
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- 01 TRAVEL -->
+      <div class="service-card reveal">
+        <div class="service-card-images">
+          <div class="service-card-image service-card-image--travel-1" data-label="HOKKAIDO ROAD"></div>
+        </div>
+        <div class="service-num">— 01</div>
+        <h3>ご旅行のご相談</h3>
+        <div class="sub-en">Bespoke Travel</div>
+        <p>
+          個人旅行・ご家族・小グループのお客様まで、北海道に特化したコンサルタントが
+          ご希望から旅程をゼロから組み上げます。
+          ご記念日、特別なご滞在、初めての北海道——「自分スタイルの旅」のお手伝いをいたします。
+        </p>
+        <ul class="features">
+          <li>お客様起点のオーダーメイド設計</li>
+          <li>厳選された宿・移動・体験のネットワーク</li>
+          <li>ご出発まで担当者が一貫して伴走</li>
+        </ul>
+      </div>
+
+      <!-- 02 VIP TOUR -->
+      <div class="service-card reveal">
+        <div class="service-card-images">
+          <div class="service-card-image service-card-image--vip-2" data-label="CHAUFFEURED"></div>
+        </div>
+        <div class="service-num">— 02</div>
+        <h3>VIP・プライベート旅行</h3>
+        <div class="sub-en">Private Tour for VIP</div>
+        <p>
+          経営者・著名人・要人の方々のための、完全プライベートな北海道滞在。
+          専属車輌、貸切の宿、人目に触れない動線まで、
+          お客様のご事情に合わせて静かに手配いたします。
+        </p>
+        <ul class="features">
+          <li>守秘契約に基づく徹底した情報管理</li>
+          <li>プライベートヘリ・専属ドライバー手配</li>
+          <li>著名人帯同の経験あるコンシェルジュ</li>
+        </ul>
+      </div>
+
+      <!-- 03 WELLNESS（→ 別ページ） -->
+      <div class="service-card reveal">
+        <div class="service-card-images">
+          <div class="service-card-image service-card-image--wellness-2" data-label="ONSEN RETREAT"></div>
+        </div>
+        <div class="service-num">— 03</div>
+        <h3>ウェルネス・医療滞在</h3>
+        <div class="sub-en">Wellness &amp; Medical Tourism</div>
+        <p>
+          再生医療、人間ドック、温泉リトリート、健康ガストロノミー——
+          北海道の自然と日本の医療を組み合わせた、心身を整える特別なプログラム。
+          海外からのお客様には多言語コンシェルジュが帯同します。
+        </p>
+        <ul class="features">
+          <li>四つの特化プログラム</li>
+          <li>提携医療機関との連携</li>
+          <li>多言語コンシェルジュ常駐</li>
+        </ul>
+        <a href="wellness/" class="more-link">
+          詳しく見る <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- 04 BUSINESS & INTERPRETING -->
+      <div class="service-card reveal">
+        <div class="service-card-images">
+          <div class="service-card-image service-card-image--biz-1" data-label="BUSINESS HANDSHAKE"></div>
+        </div>
+        <div class="service-num">— 04</div>
+        <h3>ビジネス・通訳翻訳</h3>
+        <div class="sub-en">Business Matching &amp; Interpreting</div>
+        <p>
+          海外企業様の北海道視察、商談、現地企業とのマッチング。
+          日本語・英語・中国語の三言語に対応した商談通訳と、
+          契約書・各種資料の翻訳までご相談いただけます。
+        </p>
+        <ul class="features">
+          <li>視察ツアーの企画・アテンド</li>
+          <li>日英中対応の商談通訳</li>
+          <li>契約書・公式文書の翻訳</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============== SEASONS ============== -->
+<section class="seasons" id="seasons">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="line"></span>
+      <span class="en">FOUR SEASONS OF HOKKAIDO</span>
+      <span class="line"></span>
+    </div>
+    <h2 class="section-title reveal">四つの季節、四つの北海道。</h2>
+    <p class="section-lead reveal">
+      北海道は、訪れる季節ごとにまったく違う表情を見せます。<br>
+      お客様のお越しになるタイミングに合わせて、最も美しい瞬間をご案内します。
+    </p>
+  </div>
+
+  <div class="container">
+    <div class="seasons-grid">
+
+      <div class="season reveal">
+        <div class="season-img season-img--spring"></div>
+        <div class="season-content">
+          <div class="season-num">— 03 / 05</div>
+          <div class="season-en">Spring</div>
+          <div class="season-jp">芽吹きの季</div>
+          <div class="season-desc">
+            遅い春が一斉に訪れる北海道。残雪と桜が同時に咲き、新緑の森が目覚めます。観光客の少ない静謐な時期。
+          </div>
+          <div class="season-tags">
+            <span class="season-tag">桜</span>
+            <span class="season-tag">残雪</span>
+            <span class="season-tag">山菜</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="season reveal">
+        <div class="season-img season-img--summer"></div>
+        <div class="season-content">
+          <div class="season-num">— 06 / 08</div>
+          <div class="season-en">Summer</div>
+          <div class="season-jp">花と光の季</div>
+          <div class="season-desc">
+            湿度の低い爽やかな夏。富良野のラベンダー、青く澄んだ湖、白夜のように長い昼。心地よい滞在に最適。
+          </div>
+          <div class="season-tags">
+            <span class="season-tag">ラベンダー</span>
+            <span class="season-tag">青い池</span>
+            <span class="season-tag">海の幸</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="season reveal">
+        <div class="season-img season-img--autumn"></div>
+        <div class="season-content">
+          <div class="season-num">— 09 / 11</div>
+          <div class="season-en">Autumn</div>
+          <div class="season-jp">実りの季</div>
+          <div class="season-desc">
+            知床、層雲峡、大雪山系の紅葉は日本随一。秋鮭、新米、葡萄の収穫期。北海道の食が最も豊かに実る季節。
+          </div>
+          <div class="season-tags">
+            <span class="season-tag">紅葉</span>
+            <span class="season-tag">収穫</span>
+            <span class="season-tag">温泉</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="season reveal">
+        <div class="season-img season-img--winter"></div>
+        <div class="season-content">
+          <div class="season-num">— 12 / 02</div>
+          <div class="season-en">Winter</div>
+          <div class="season-jp">白の季</div>
+          <div class="season-desc">
+            世界が認めるパウダースノー。流氷、樹氷、雪原の温泉。静寂に包まれた白の世界で過ごす、特別な数日。
+          </div>
+          <div class="season-tags">
+            <span class="season-tag">パウダースノー</span>
+            <span class="season-tag">流氷</span>
+            <span class="season-tag">蟹</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer" id="footer">
+  <div class="footer-grid">
+
+    <div class="footer-brand">
+      <div class="en">HOKKAIDO SHINTATSU</div>
+      <div class="jp">北海道信達株式会社</div>
+      <div class="addr">
+        〒047-0021 北海道小樽市入船1丁目4番3号<br>
+        TEL <a href="tel:0134310008" style="color:inherit;text-decoration:none">0134-31-0008</a><br>
+        北海道知事登録旅行業 第3-708号
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>SERVICES</h5>
+      <ul>
+        <li><a href="#services">ご旅行のご相談</a></li>
+        <li><a href="#services">VIP・プライベート旅行</a></li>
+        <li><a href="wellness/">ウェルネス・医療滞在</a></li>
+        <li><a href="#services">ビジネス・通訳翻訳</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>COMPANY</h5>
+      <ul>
+        <li><a href="company/">会社概要</a></li>
+        <li><a href="company/#history">沿革</a></li>
+        <li><a href="company/#pricing">旅行業務取扱料金</a></li>
+        <li><a href="#seasons">四季の北海道</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>CONTACT</h5>
+      <ul>
+        <li><a href="tel:0134310008">0134-31-0008</a></li>
+        <li><a href="mailto:info@hokkaido-stt.com">info@hokkaido-stt.com</a></li>
+        <li><a href="wellness/#contact">ウェルネスご相談</a></li>
+        <li><a href="#">JP / EN / 中文</a></li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Hokkaido Shintatsu Co., Ltd. All Rights Reserved.</span>
+    <span>CRAFTED IN OTARU, HOKKAIDO</span>
+  </div>
+</footer>
+
+</body>
+</html>

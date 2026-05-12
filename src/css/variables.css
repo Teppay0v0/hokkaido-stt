@@ -1,0 +1,38 @@
+/* ============================================================
+ * variables.css — デザイントークン
+ * ------------------------------------------------------------
+ * 数値・色・フォント定義は本ファイルが単一の source of truth。
+ * 変更時は docs/01_brand_guidelines.md と同期させること。
+ * 読み込み順は variables → reset → components → responsive
+ * （reset/components が var() を参照するため必ず最初）
+ * ============================================================ */
+
+:root {
+  /* 背景 */
+  --bg: #f6fafb;
+  --bg-2: #eaf3f6;
+  --bg-3: #dbeaf0;
+
+  /* テキスト */
+  --ink: #0f2a36;
+  --ink-soft: #3d5d6c;
+  --ink-mute: #7a96a3;
+
+  /* アクセント */
+  --sky: #7ec0d6;
+  --sky-deep: #3d8aa4;
+  --sky-light: #c8e3ec;
+  --gold: #b8923d;
+  --gold-soft: #d4b366;
+  --gold-deep: #8a6c25;
+
+  /* ライン */
+  --line: rgba(61, 138, 164, .18);
+  --line-strong: rgba(61, 138, 164, .35);
+  --line-gold: rgba(184, 146, 61, .35);
+
+  /* フォント */
+  --serif-en: 'Cormorant Garamond', serif;
+  --serif-en-italic: 'Cormorant', serif;
+  --serif-jp: 'Noto Serif JP', serif;
+}

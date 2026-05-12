@@ -1,0 +1,584 @@
+/* ============================================================
+ * miraclinic.css — /wellness/miraclinic/ 専用スタイル（Editorial 改）
+ * ------------------------------------------------------------
+ * 単調な「カードの羅列」を解消する Editorial デザイン:
+ *  - Examinations: 1 大型 featured + 6 コンパクトリスト
+ *  - Treatments: 5 件を交互の左右大型ロウ（写真フル幅）
+ *  - Courses: 各コースに大型ヒーロー画像 + 巨大イタリック番号
+ *  - Other: 小ぶりインライン
+ * ============================================================ */
+
+/* ===== 1. Page hero ===== */
+.page-hero {
+  position: relative; height: 60vh; min-height: 480px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.page-hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background-size: cover; background-position: center;
+  transform: scale(1.06);
+}
+.page-hero-overlay {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgba(15,42,54,.55) 0%, rgba(15,42,54,.15) 55%, transparent 80%),
+    linear-gradient(180deg, rgba(15,42,54,.45) 0%, rgba(15,42,54,.25) 35%, rgba(15,42,54,.6) 100%);
+}
+.page-hero-content {
+  position: relative; z-index: 2; text-align: center;
+  padding: 0 32px; max-width: 1100px; color: #fff;
+}
+.page-hero-eyebrow {
+  font-family: var(--serif-en); font-size: 12px; letter-spacing: .55em;
+  color: var(--gold-soft); text-transform: uppercase; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 18px;
+  margin-bottom: 32px;
+  text-shadow: 0 2px 16px rgba(0,0,0,.6);
+}
+.page-hero-eyebrow::before, .page-hero-eyebrow::after {
+  content: ""; width: 40px; height: 1px; background: var(--gold-soft);
+}
+.page-hero-title {
+  font-family: var(--serif-jp); font-weight: 400;
+  font-size: clamp(28px, 4vw, 52px);
+  line-height: 1.4; letter-spacing: .14em;
+  margin-bottom: 18px;
+  text-shadow: 0 2px 4px rgba(0,0,0,.5), 0 4px 24px rgba(0,0,0,.5);
+}
+.page-hero-title .name-en {
+  display: block;
+  font-family: var(--serif-en); font-weight: 500;
+  font-size: clamp(28px, 3.4vw, 42px);
+  letter-spacing: .32em; color: #fff;
+  margin-bottom: 14px;
+}
+.page-hero-en {
+  font-family: var(--serif-en-italic); font-style: italic;
+  font-size: clamp(15px, 1.5vw, 20px); color: var(--gold-soft);
+  letter-spacing: .08em;
+  text-shadow: 0 2px 16px rgba(0,0,0,.6);
+}
+.page-hero::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 200px; z-index: 2; pointer-events: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: linear-gradient(to bottom,
+    rgba(246,250,251,0)    0%,
+    rgba(246,250,251,0.15) 25%,
+    rgba(246,250,251,0.50) 55%,
+    rgba(246,250,251,0.85) 80%,
+    var(--bg)              100%);
+  -webkit-mask-image: linear-gradient(to bottom,
+    transparent 0%, rgba(0,0,0,0.1) 15%, rgba(0,0,0,0.4) 40%,
+    rgba(0,0,0,0.75) 70%, #000 100%);
+          mask-image: linear-gradient(to bottom,
+    transparent 0%, rgba(0,0,0,0.1) 15%, rgba(0,0,0,0.4) 40%,
+    rgba(0,0,0,0.75) 70%, #000 100%);
+}
+
+/* ===== 2. Partnership intro ===== */
+.partnership { background: var(--bg); padding: 120px 48px 80px }
+.partnership-inner { max-width: 980px; margin: 0 auto }
+.partnership-roles {
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  gap: 48px; align-items: stretch;
+  margin-top: 48px;
+}
+.role-card {
+  padding: 36px 40px; background: #fff; border: 1px solid var(--line);
+  text-align: center;
+}
+.role-card .role-en {
+  font-family: var(--serif-en); font-size: 11px; font-weight: 500;
+  letter-spacing: .4em; color: var(--gold); text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.role-card h3 {
+  font-family: var(--serif-jp); font-weight: 500;
+  font-size: 22px; letter-spacing: .12em; color: var(--ink);
+  margin-bottom: 18px;
+}
+.role-card p {
+  font-size: 14px; line-height: 2; color: var(--ink-soft);
+  letter-spacing: .04em;
+}
+.role-divider {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif-en); font-size: 24px; color: var(--gold);
+  font-weight: 300; letter-spacing: 0;
+}
+
+/* ============================================================
+ * 3. Examinations — 1 featured + 6 list（Editorial）
+ * ============================================================ */
+.exams { background: var(--bg-2); padding: 140px 48px }
+.exams-inner { max-width: 1240px; margin: 0 auto }
+.exams-intro { text-align: center; margin-bottom: 64px }
+
+/* Section英大型編集タイトル — 単調さ解消の最初の鍵 */
+.exams-intro .en-large {
+  font-family: var(--serif-en-italic); font-style: italic;
+  font-size: clamp(48px, 7vw, 96px); font-weight: 300;
+  color: var(--sky-deep); opacity: .14; line-height: 1;
+  letter-spacing: .02em; margin-bottom: -42px;
+}
+
+/* Featured exam (CTC) — 大型背景画像 + 重ねテキスト */
+.exam-feature {
+  position: relative; min-height: 460px;
+  display: grid; grid-template-columns: 1.4fr 1fr;
+  margin-bottom: 56px;
+  background: var(--ink); color: #fff;
+  overflow: hidden;
+}
+.exam-feature .img {
+  background-size: cover; background-position: center;
+  /* CTC検査 — 顕微鏡 + 血液試験管を扱う研究員（液体生検の現場感） */
+  background-image: url('../../assets/images/miraclinic-lab-ctc.jpg');
+  position: relative;
+}
+.exam-feature .img::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(15,42,54,0) 60%, rgba(15,42,54,.85) 100%);
+}
+.exam-feature .body {
+  padding: 56px 56px;
+  display: flex; flex-direction: column; justify-content: center;
+  background: linear-gradient(135deg, #0f2a36 0%, #16384a 100%);
+}
+.exam-feature .feature-badge {
+  display: inline-block; align-self: flex-start;
+  padding: 6px 14px; font-family: var(--serif-en);
+  font-size: 10px; font-weight: 500; letter-spacing: .4em;
+  color: var(--gold-soft); border: 1px solid var(--gold);
+  text-transform: uppercase; margin-bottom: 28px;
+}
+.exam-feature .num {
+  font-family: var(--serif-en-italic); font-style: italic;
+  font-size: 110px; line-height: 1; font-weight: 300;
+  color: var(--gold-soft); margin-bottom: 18px;
+}
+.exam-feature h3 {
+  font-family: var(--serif-jp); font-weight: 400;
+  font-size: clamp(28px, 3vw, 38px); letter-spacing: .12em;
+  margin-bottom: 8px;
+}
+.exam-feature .sub-en {
+  font-family: var(--serif-en-italic); font-style: italic;
+  color: var(--gold-soft); font-size: 17px; letter-spacing: .06em;
+  margin-bottom: 28px;
+}
+.exam-feature p {
+  font-family: var(--serif-jp); font-weight: 300;
+  font-size: 14px; line-height: 2.1; color: rgba(255,255,255,.82);
+  letter-spacing: .04em;
+}
+.exam-feature .meta {
+  margin-top: 32px; padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,.18);
+  font-family: var(--serif-en); font-size: 10px;
+  letter-spacing: .3em; color: var(--gold-soft);
+}
+
+/* Compact list for remaining 6 exams — 3列グリッド + 大型ローマ数字 */
+.exams-list {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.exam-list-item {
+  background: #fff; padding: 36px 32px;
+  display: flex; flex-direction: column; gap: 12px;
+  transition: all .4s ease;
+  position: relative;
+}
+.exam-list-item::before {
+  content: attr(data-num);
+  position: absolute; top: 24px; right: 28px;
+  font-family: var(--serif-en-italic); font-style: italic;
+  font-size: 56px; font-weight: 300; line-height: 1;
+  color: var(--gold); opacity: .25;
+  pointer-events: none;
+}
+.exam-list-item:hover {
+  background: var(--bg-2);
+}
+.exam-list-item h4 {
+  font-family: var(--serif-jp); font-weight: 500;
+  font-size: 18px; letter-spacing: .12em; color: var(--ink);
+  line-height: 1.4;
+}
+.exam-list-item .sub-en {
+  font-family: var(--serif-en-italic); font-style: italic;
+  font-size: 12.5px; color: var(--sky-deep); letter-spacing: .06em;
+}
+.exam-list-item p {
+  font-size: 12.5px; line-height: 1.95; color: var(--ink-soft);
+  letter-spacing: .04em; margin-top: 4px;
+}
+
+/* ============================================================
+ * 4. Treatments — 5 件を編集誌ロウ（左右交互、写真フル幅）
+ * ============================================================ */
+.treatments { background: var(--bg); padding: 140px 0 }
+.treatments-inner { max-width: 1480px; margin: 0 auto; padding: 0 48px }
+.treatments-intro { text-align: center; margin-bottom: 80px }
+.treatments-intro .en-large {
+  font-family: var(--serif-en-italic); font-style: italic;
+  font-size: clamp(48px, 7vw, 96px); font-weight: 300;
+  color: var(--sky-deep); opacity: .14; line-height: 1;
+  letter-spacing: .02em; margin-bottom: -42px;
+}
+
+.treat-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; margin-bottom: 80px;
+  position: relative;
+}
+.treat-row:last-child { margin-bottom: 0 }
+/* 偶数行は画像左、奇数行は画像右で交互配置 */
+.treat-row:nth-child(odd) .treat-visual { order: 1 }
+.treat-row:nth-child(odd) .treat-body { order: 2 }
+.treat-row:nth-child(even) .treat-visual { order: 2 }
+.treat-row:nth-child(even) .treat-body { order: 1 }
+
+.treat-visual {
+  min-height: 440px;
+  background-size: cover; background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+.treat-visual::after {
+  content: attr(data-roman);
+  position: absolute; bottom: 28px; left: 32px;
+  font-family: var(--serif-en-italic); font-style: italic;
+  font-size: 96px; font-weight: 300; line-height: 1;
+  color: rgba(255,255,255,.92);
+  text-shadow: 0 4px 24px rgba(0,0,0,.4);
+}
+.treat-body {
+  padding: 56px 64px;
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--bg);
+}
+.treat-row:nth-child(2) .treat-body,
+.treat-row:nth-child(4) .treat-body { background: var(--bg-2) }
+.treat-body .num {
+  font-family: var(--serif-en); font-size: 12px; font-weight: 500;
+  letter-spacing: .4em; color: var(--gold);
+  margin-bottom: 18px;
+}
+.treat-body h3 {
+  font-family: var(--serif-jp); font-weight: 400;
+  font-size: clamp(26px, 2.6vw, 32px);
+  letter-spacing: .14em; line-height: 1.3;
+  color: var(--ink); margin-bottom: 8px;
+}
+.treat-body .sub-en {
+  font-family: var(--serif-en-italic); font-style: italic;
+  font-size: 17px; color: var(--sky-deep); letter-spacing: .06em;
+  margin-bottom: 28px;
+}
+.treat-body p {
+  font-size: 14.5px; line-height: 2.1; color: var(--ink-soft);
+  letter-spacing: .05em;
+  max-width: 460px;
+}
+
+/* Treatment image URLs
+ * NMN点滴・ラドンは MIRACLINIC 公式素材を使用。他は Unsplash 仮置き。
+ */
+/* 幹細胞培養上清液 — クリーンベンチでのピペット作業（細胞培養の現場感） */
+.treat-visual--stem    { background-image: url('../../assets/images/miraclinic-lab-stemcell.jpg') }
+/* NMN 注射 — NMNバイアル（300mg, 99%, Made in Japan）と分子構造、ウォータースプラッシュ */
+.treat-visual--nmn-inj { background-image: url('../../assets/images/miraclinic-nmn-vial.jpg') }
+/* NMN点滴 — 点滴バッグと滴下チャンバー（処置の象徴・上品なボケ背景） */
+.treat-visual--nmn-iv  { background-image: url('../../assets/images/miraclinic-nmn-iv.jpg') }
+/* 高圧水素ボックス — MIRACLINIC 実機（アンバー光に包まれたカプセル） */
+.treat-visual--hydrogen { background-image: url('../../assets/images/miraclinic-hydrogen-box.jpg') }
+/* ラドンカプセル — MIRACLINIC 実機（透明ドーム＋木製ベッドのカプセル） */
+.treat-visual--radon   { background-image: url('../../assets/images/miraclinic-radon-capsule.jpg') }
+
+/* ============================================================
+ * 5. Courses — 各コースが独立ヒーロー的存在
+ * ============================================================ */
+.courses { background: var(--bg-2); padding: 140px 0 }
+.courses-inner { max-width: 1480px; margin: 0 auto; padding: 0 48px }
+.courses-intro { text-align: center; margin-bottom: 80px; padding: 0 48px }
+.courses-intro .en-large {
+  font-family: var(--serif-en-italic); font-style: italic;
+  font-size: clamp(48px, 7vw, 96px); font-weight: 300;
+  color: var(--sky-deep); opacity: .14; line-height: 1;
+  letter-spacing: .02em; margin-bottom: -42px;
+}
+
+.course-page {
+  background: #fff;
+  margin-bottom: 56px;
+  position: relative; overflow: hidden;
+}
+.course-page:last-child { margin-bottom: 0 }
+
+/* Course banner — 大型ヒーロー画像 + 巨大イタリック番号 */
+.course-banner {
+  position: relative; min-height: 320px;
+  background-size: cover; background-position: center;
+  display: flex; align-items: flex-end;
+  padding: 48px 56px;
+}
+.course-banner::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(15,42,54,.6) 0%, rgba(15,42,54,.2) 50%, rgba(15,42,54,.65) 100%);
+}
+.course-banner .meta {
+  position: relative; color: #fff;
+  display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: end;
+  width: 100%;
+}
+.course-banner .roman {
+  font-family: var(--serif-en-italic); font-style: italic;
+  font-size: clamp(120px, 14vw, 180px);
+  line-height: .8; font-weight: 300;
+  color: var(--gold-soft);
+  text-shadow: 0 4px 24px rgba(0,0,0,.5);
+}
+.course-banner .titles { padding-bottom: 12px }
+.course-banner .label {
+  font-family: var(--serif-en); font-size: 11px; font-weight: 500;
+  letter-spacing: .4em; color: var(--gold-soft); text-transform: uppercase;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 12px rgba(0,0,0,.6);
+}
+.course-banner h3 {
+  font-family: var(--serif-jp); font-weight: 400;
+  font-size: clamp(34px, 4vw, 52px);
+  letter-spacing: .14em; line-height: 1.2;
+  text-shadow: 0 2px 12px rgba(0,0,0,.5), 0 4px 24px rgba(0,0,0,.6);
+}
+.course-banner h3 .en-sub {
+  display: block; margin-top: 10px;
+  font-family: var(--serif-en-italic); font-style: italic;
+  font-size: 19px; color: var(--gold-soft);
+  letter-spacing: .06em; font-weight: 300;
+  text-shadow: 0 2px 12px rgba(0,0,0,.6);
+}
+
+/* Course banner images per theme
+ * Anti-aging / Beauty / Knee は MIRACLINIC 公式素材。Recovery は Unsplash 仮置き。
+ */
+/* アンチエイジング — 一滴の水紋、純度・再生の象徴 */
+.course-banner--anti    { background-image: url('../../assets/images/miraclinic-droplet.jpg') }
+/* 美容 — スキンケアの一雫、内なる美の象徴 */
+.course-banner--beauty  { background-image: url('../../assets/images/miraclinic-skincare.jpg') }
+/* 疲労回復 — 銀と金の液体が交わる流動表現（リフロー・浄化の象徴） */
+.course-banner--recovery { background-image: url('../../assets/images/miraclinic-recovery-flow.jpg') }
+/* 膝関節 — 細胞と分子のクリスタル表現（再生医療・ヒアルロン酸・PRPの象徴） */
+.course-banner--knee    { background-image: url('../../assets/images/miraclinic-knee-cells.jpg') }
+
+.course-content {
+  padding: 56px 64px 64px;
+}
+.course-content .desc {
+  max-width: 720px; margin: 0 auto 56px;
+  font-size: 15px; line-height: 2.1; color: var(--ink-soft);
+  letter-spacing: .05em; text-align: center;
+  font-family: var(--serif-jp); font-weight: 300;
+}
+
+/* Course tier comparison — 横長カード3枚 + 中央 Standard が大きい */
+.course-tiers {
+  display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 0;
+  border: 1px solid var(--line);
+}
+.tier {
+  padding: 36px 32px; background: #fff;
+  display: flex; flex-direction: column; gap: 14px;
+  border-right: 1px solid var(--line);
+  transition: all .3s ease;
+}
+.tier:last-child { border-right: none }
+.tier:hover { background: var(--bg-2) }
+.tier.featured {
+  background: linear-gradient(180deg, rgba(184,146,61,.06), #fff);
+  position: relative;
+  border-top: 2px solid var(--gold);
+  margin-top: -2px;
+}
+.tier.featured::before {
+  content: "POPULAR"; position: absolute; top: -10px; left: 28px;
+  font-family: var(--serif-en); font-size: 9.5px; font-weight: 500;
+  letter-spacing: .3em; color: #fff; background: var(--gold);
+  padding: 5px 14px;
+}
+.tier .tier-name {
+  font-family: var(--serif-en); font-size: 11px; font-weight: 500;
+  letter-spacing: .4em; color: var(--gold); text-transform: uppercase;
+}
+.tier .tier-jp {
+  font-family: var(--serif-jp); font-weight: 500;
+  font-size: 19px; letter-spacing: .14em; color: var(--ink);
+}
+.tier .tier-desc {
+  font-size: 12.5px; line-height: 1.95; color: var(--ink-soft);
+  letter-spacing: .04em;
+}
+.tier .tier-includes {
+  list-style: none; padding-top: 16px; margin-top: 4px;
+  border-top: 1px solid var(--line);
+}
+.tier .tier-includes li {
+  position: relative; padding: 6px 0 6px 18px;
+  font-size: 12px; color: var(--ink-soft); letter-spacing: .04em;
+  line-height: 1.6;
+}
+.tier .tier-includes li::before {
+  content: "◆"; position: absolute; left: 0;
+  font-size: 8px; color: var(--gold); top: 9px;
+}
+.tier .tier-price {
+  font-family: var(--serif-en); font-size: 12px; font-weight: 500;
+  letter-spacing: .26em; color: var(--gold);
+  padding-top: 14px; border-top: 1px dashed var(--line);
+  text-align: center; margin-top: auto;
+}
+
+/* ============================================================
+ * 6. Other — インライン3項目（脱・カード羅列）
+ * ============================================================ */
+.other { background: var(--bg); padding: 120px 48px }
+.other-inner { max-width: 1100px; margin: 0 auto }
+.other-intro { text-align: center; margin-bottom: 56px }
+
+.other-list {
+  border-top: 1px solid var(--line);
+}
+.other-item {
+  display: grid; grid-template-columns: 80px 1fr auto;
+  gap: 36px; align-items: center;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+  transition: all .3s ease;
+}
+.other-item:hover {
+  padding-left: 16px;
+  background: linear-gradient(to right, rgba(184,146,61,.04), transparent 60%);
+}
+.other-item .glyph {
+  font-family: var(--serif-en-italic); font-style: italic;
+  font-size: 48px; color: var(--gold); line-height: 1;
+  font-weight: 300;
+  text-align: center;
+}
+.other-item .body {
+  display: grid; grid-template-columns: 280px 1fr;
+  gap: 32px; align-items: baseline;
+}
+.other-item h4 {
+  font-family: var(--serif-jp); font-weight: 500;
+  font-size: 19px; letter-spacing: .12em; color: var(--ink);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.other-item .sub-en {
+  display: block; font-family: var(--serif-en-italic); font-style: italic;
+  font-size: 12.5px; color: var(--sky-deep); letter-spacing: .06em;
+}
+.other-item p {
+  font-size: 13px; line-height: 1.9; color: var(--ink-soft);
+  letter-spacing: .04em;
+}
+.other-item .note {
+  font-family: var(--serif-en); font-size: 10px;
+  letter-spacing: .26em; color: var(--gold);
+  text-transform: uppercase;
+  padding: 6px 14px; border: 1px solid var(--line-gold);
+  white-space: nowrap;
+}
+
+/* ============================================================
+ * 7. Inquiry flow — そのまま維持（既に編集誌的構成）
+ * ============================================================ */
+.inquiry-flow { background: var(--bg-2); padding: 140px 48px }
+.inquiry-flow-inner { max-width: 1100px; margin: 0 auto }
+.inquiry-flow-intro { text-align: center; margin-bottom: 64px }
+.inquiry-flow-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+}
+.flow-card {
+  background: #fff; padding: 48px 44px;
+  border: 1px solid var(--line);
+}
+.flow-card.featured { border-color: var(--gold) }
+.flow-card .badge {
+  display: inline-block; padding: 6px 16px;
+  font-family: var(--serif-en); font-size: 10.5px; font-weight: 500;
+  letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold); background: rgba(184,146,61,.08);
+  border: 1px solid var(--line-gold);
+  margin-bottom: 24px;
+}
+.flow-card h4 {
+  font-family: var(--serif-jp); font-weight: 500;
+  font-size: 22px; letter-spacing: .12em; color: var(--ink);
+  line-height: 1.4; margin-bottom: 16px;
+}
+.flow-card p {
+  font-size: 14px; line-height: 2; color: var(--ink-soft);
+  letter-spacing: .04em; margin-bottom: 24px;
+}
+.flow-card .steps-mini {
+  list-style: none; padding: 0;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.flow-card .steps-mini li {
+  display: flex; gap: 14px; align-items: baseline;
+  font-size: 13px; color: var(--ink); letter-spacing: .04em;
+  line-height: 1.7;
+}
+.flow-card .steps-mini .n {
+  font-family: var(--serif-en); font-size: 12px;
+  color: var(--gold); font-weight: 500; min-width: 24px;
+  letter-spacing: .14em;
+}
+
+.miraclinic-disclaimer {
+  max-width: 880px; margin: 64px auto 0;
+  padding: 24px 28px;
+  background: var(--bg-2); border-left: 3px solid var(--gold-soft);
+  font-size: 12px; line-height: 1.95; color: var(--ink-mute);
+  letter-spacing: .04em;
+}
+.miraclinic-disclaimer p { margin: 4px 0 }
+
+/* ===== Responsive ===== */
+@media (max-width: 980px) {
+  .partnership, .exams, .other, .inquiry-flow { padding: 90px 24px }
+  .treatments, .courses { padding: 90px 0 }
+  .treatments-inner, .courses-inner { padding: 0 24px }
+  .partnership-roles { grid-template-columns: 1fr; gap: 20px }
+  .role-divider { display: none }
+  .exam-feature { grid-template-columns: 1fr; min-height: auto }
+  .exam-feature .img { min-height: 280px }
+  .exam-feature .img::after { background: linear-gradient(180deg, rgba(15,42,54,0) 50%, rgba(15,42,54,.85) 100%) }
+  .exam-feature .body { padding: 40px 32px }
+  .exams-list { grid-template-columns: 1fr }
+  .treat-row { grid-template-columns: 1fr; margin-bottom: 48px }
+  .treat-row:nth-child(odd) .treat-visual,
+  .treat-row:nth-child(even) .treat-visual { order: 1 }
+  .treat-row:nth-child(odd) .treat-body,
+  .treat-row:nth-child(even) .treat-body { order: 2 }
+  .treat-visual { min-height: 280px }
+  .treat-body { padding: 36px 24px }
+  .course-banner { padding: 32px 28px; min-height: 240px }
+  .course-banner .meta { grid-template-columns: 1fr; gap: 8px }
+  .course-banner .roman { font-size: 80px }
+  .course-content { padding: 36px 28px 48px }
+  .course-tiers { grid-template-columns: 1fr }
+  .tier { border-right: none; border-bottom: 1px solid var(--line) }
+  .other-item { grid-template-columns: 60px 1fr; gap: 20px; padding: 28px 0 }
+  .other-item .body { grid-template-columns: 1fr; gap: 12px }
+  .other-item .note { display: none }
+  .inquiry-flow-grid { grid-template-columns: 1fr; gap: 20px }
+}

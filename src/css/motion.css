@@ -1,0 +1,182 @@
+/* ============================================================
+ * motion.css — サイト全体のモーション拡張
+ * ------------------------------------------------------------
+ * Aman / Halekulani 風の「slow + deliberate」を意識したモーション。
+ * components.css の後に読み込むこと（後勝ちで上書きする箇所あり）。
+ *
+ * 内訳:
+ *   1. Hero entry — ページ読込時のスタッガード フェードアップ
+ *   2. SCROLL float — 縦のゆっくり浮遊
+ *   3. Image hover ken burns — カード画像のスローズーム
+ *   4. Section title underline draw — 金色 60px の細罫が伸びる
+ *   5. Pill / feature li stagger — リスト要素の連続フェード
+ *   6. Page hero entry — サブページ Hero の遅延フェードアップ
+ *   7. Reduced motion 対応（A11y）
+ * ============================================================ */
+
+/* 共通イージング（caching の意味で） */
+:root {
+  --ease-out-soft: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ============================================================
+ * 1. Hero entry — 読込時のスタッガード フェードアップ
+ *   eyebrow → title → en → sub → counter/indicators の順で
+ *   200ms 起点 + 250ms 間隔で 1.2s かけて入場
+ * ============================================================ */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(24px) }
+  to   { opacity: 1; transform: translateY(0) }
+}
+.hero-eyebrow,
+.hero-title,
+.hero-en,
+.hero-sub {
+  opacity: 0;
+  animation: heroFadeUp 1.2s var(--ease-out-soft) both;
+}
+.hero-eyebrow { animation-delay: 0.2s }
+.hero-title   { animation-delay: 0.45s }
+.hero-en      { animation-delay: 0.7s }
+.hero-sub     { animation-delay: 0.95s }
+
+/* hero-counter / hero-indicators / hero-scroll もやや遅れて入場 */
+.hero-counter, .hero-indicators, .hero-scroll {
+  opacity: 0;
+  animation: heroFadeUp 1.0s ease-out both;
+  animation-delay: 1.2s;
+}
+
+/* ============================================================
+ * 2. SCROLL float — 縦に静かに浮遊
+ *   既存の transform: translateX(-50%) を保ったまま translateY だけ動かす
+ * ============================================================ */
+@keyframes heroScrollFloat {
+  0%, 100% { transform: translateX(-50%) translateY(0) }
+  50%      { transform: translateX(-50%) translateY(-6px) }
+}
+.hero-scroll {
+  animation: heroFadeUp 1.0s ease-out 1.2s both,
+             heroScrollFloat 4s ease-in-out 2.4s infinite;
+}
+
+/* ============================================================
+ * 3. Image hover ken burns — カード画像のスローズーム
+ *   card 自体の translateY 浮き上がり（既存）と組合せ。
+ *   image は overflow:hidden の親内で scale するので外には出ない。
+ * ============================================================ */
+.service-card-image,
+.wellness-card-image,
+.group-card .image,
+.mira-image {
+  transition: transform 1.4s var(--ease-out-soft);
+  will-change: transform;
+}
+.service-card:hover .service-card-image,
+.wellness-card:hover .wellness-card-image,
+.mira-image:hover {
+  transform: scale(1.05);
+}
+/* ホバー時の card 全体のリフトをもう少しゆっくりに */
+.service-card,
+.wellness-card,
+.testi-card,
+.group-card {
+  transition: transform .8s var(--ease-out-soft),
+              box-shadow .8s var(--ease-out-soft),
+              border-color .4s ease;
+}
+
+/* ============================================================
+ * 4. Section title underline draw — 金色の細罫が中央から伸びる
+ *   .section-title 単独 or 親 .reveal どちらでも反応するよう両対応
+ * ============================================================ */
+.section-title {
+  position: relative;
+}
+.section-title::after {
+  content: ""; display: block;
+  width: 0; height: 1px; background: var(--gold);
+  margin: 22px auto 0;
+  transition: width 1.2s var(--ease-out-soft) .25s;
+}
+.section-title.in::after,
+.reveal.in .section-title::after,
+.reveal.in.section-title::after {
+  width: 60px;
+}
+
+/* ============================================================
+ * 5. Pill / feature li stagger
+ *   親 .reveal が .in になったとき、子リスト要素が順番に表れる
+ * ============================================================ */
+.mira-treatments li,
+.wellness-card .features li,
+.service-card .features li,
+.faq-item .pricing-table tbody tr {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .6s ease-out, transform .6s var(--ease-out-soft);
+}
+.reveal.in .mira-treatments li,
+.reveal.in .features li {
+  opacity: 1; transform: translateY(0);
+}
+/* 各 li を 80ms 間隔でスタッガー（最大 8 要素まで） */
+.reveal.in .mira-treatments li:nth-child(1),
+.reveal.in .features li:nth-child(1) { transition-delay: .04s }
+.reveal.in .mira-treatments li:nth-child(2),
+.reveal.in .features li:nth-child(2) { transition-delay: .12s }
+.reveal.in .mira-treatments li:nth-child(3),
+.reveal.in .features li:nth-child(3) { transition-delay: .20s }
+.reveal.in .mira-treatments li:nth-child(4),
+.reveal.in .features li:nth-child(4) { transition-delay: .28s }
+.reveal.in .mira-treatments li:nth-child(5),
+.reveal.in .features li:nth-child(5) { transition-delay: .36s }
+.reveal.in .mira-treatments li:nth-child(6),
+.reveal.in .features li:nth-child(6) { transition-delay: .44s }
+.reveal.in .mira-treatments li:nth-child(7),
+.reveal.in .features li:nth-child(7) { transition-delay: .52s }
+.reveal.in .mira-treatments li:nth-child(8),
+.reveal.in .features li:nth-child(8) { transition-delay: .60s }
+
+/* ============================================================
+ * 6. Page hero entry — サブページ Hero の遅延フェードアップ
+ * ============================================================ */
+.page-hero-eyebrow,
+.page-hero-title,
+.page-hero-en {
+  opacity: 0;
+  animation: heroFadeUp 1.2s var(--ease-out-soft) both;
+}
+.page-hero-eyebrow { animation-delay: 0.2s }
+.page-hero-title   { animation-delay: 0.45s }
+.page-hero-en      { animation-delay: 0.7s }
+
+/* ============================================================
+ * 7. Stat 数字（motion.js が 0 → target に加算アニメーション）
+ *   親 .reveal の translateY(30px) → translateY(0) と同時進行で
+ *   数字がカウントアップする統合演出。.num 自体はオパシティ 1 のまま
+ *   （カウンターが見える状態で進行する必要があるため）。
+ * ============================================================ */
+.stat .num {
+  opacity: 1;
+  transition: color .4s ease;
+}
+
+/* ============================================================
+ * 8. Reduced motion — A11y 対応
+ *   ユーザーが OS レベルでアニメーション削減を選んでいる場合、
+ *   全ての装飾アニメを 0.01ms に短縮（実質無効化）
+ * ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hero-slide.active { transform: none !important }
+  .hero-scroll { animation: none !important }
+}

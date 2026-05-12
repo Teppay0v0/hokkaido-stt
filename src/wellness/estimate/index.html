@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ご相談・概算試算 | ウェルネス・医療滞在 | 北海道信達株式会社</title>
+<meta name="description" content="北海道信達のウェルネス・医療滞在プログラムの概算試算と無料相談のお申し込み。プログラム選択から滞在条件まで5ステップで概算金額をご提示。">
+
+<link rel="alternate" hreflang="ja" href="/wellness/estimate/" />
+<link rel="alternate" hreflang="en" href="/en/wellness/estimate/" />
+<link rel="alternate" hreflang="zh" href="/zh/wellness/estimate/" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Serif+JP:wght@200;300;400;500;600&family=Cormorant:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+
+<!-- 共通CSS（読込順厳守） -->
+<link rel="stylesheet" href="../../css/variables.css?v=2026-05-02c">
+<link rel="stylesheet" href="../../css/reset.css?v=2026-05-02c">
+<link rel="stylesheet" href="../../css/components.css?v=2026-05-02c">
+<link rel="stylesheet" href="../../css/responsive.css?v=2026-05-02c">
+<link rel="stylesheet" href="../../css/motion.css?v=2026-05-02c">
+<!-- このページ専用 -->
+<link rel="stylesheet" href="../../css/estimate.css?v=2026-05-02c">
+
+<script defer src="../../js/reveal.js"></script>
+<script defer src="../../js/motion.js"></script>
+<script defer src="../../js/estimate.js"></script>
+</head>
+<body class="estimate-page">
+
+<!-- ============== TOP BAR ============== -->
+<header class="topbar scrolled" id="topbar">
+  <a class="brand" href="../../" style="text-decoration:none">
+    <span class="en">HOKKAIDO SHINTATSU</span>
+    <span class="jp">北 海 道 信 達</span>
+  </a>
+  <nav class="nav">
+    <a href="../../#about">ABOUT</a>
+    <a href="../../#services">SERVICES</a>
+    <a href="../">WELLNESS</a>
+    <a href="../../#seasons">SEASONS</a>
+    <a href="../#contact">CONTACT</a>
+  </nav>
+  <div class="lang">
+    <!-- estimate ページの EN/中 版は未実装 — 当面は wellness の各言語版へリンク -->
+    <span class="active">JP</span><span>/</span><a href="../../en/wellness/" style="color:inherit;text-decoration:none">EN</a><span>/</span><a href="../../zh/wellness/" style="color:inherit;text-decoration:none">中</a>
+  </div>
+</header>
+
+<!-- ============== HERO（短縮版） ============== -->
+<section class="estimate-hero">
+  <div class="section-label">
+    <span class="line"></span>
+    <span class="en">FREE ESTIMATE &amp; INQUIRY</span>
+    <span class="line"></span>
+  </div>
+  <h1>ご相談・概算試算</h1>
+  <p class="lead">
+    ご希望のプログラムと滞在条件をお選びいただくと、概算金額の参考レンジをご提示します。<br>
+    ご相談・お見積りはすべて無料です。日本語・英語・中国語にて承ります。
+  </p>
+</section>
+
+<!-- ============== Progress steps ============== -->
+<section>
+  <ul class="steps">
+    <li class="step-pill">
+      <div class="dot">1</div>
+      <div class="label">プログラム</div>
+    </li>
+    <li class="step-pill">
+      <div class="dot">2</div>
+      <div class="label">詳細メニュー</div>
+    </li>
+    <li class="step-pill">
+      <div class="dot">3</div>
+      <div class="label">滞在条件</div>
+    </li>
+    <li class="step-pill">
+      <div class="dot">4</div>
+      <div class="label">ご連絡先</div>
+    </li>
+    <li class="step-pill">
+      <div class="dot">5</div>
+      <div class="label">概算サマリ</div>
+    </li>
+  </ul>
+
+  <form class="estimate-form" onsubmit="return false">
+
+    <!-- ===== STEP 1 ===== -->
+    <div class="step-panel" id="step-1">
+      <h2>ご希望のプログラムをお選びください</h2>
+      <p class="panel-lead">
+        複数のご選択も可能です。各プログラムの詳細メニューは次のステップでお選びいただけます。
+      </p>
+      <div class="program-grid" id="step1-grid">
+        <!-- estimate.js が描画 -->
+      </div>
+    </div>
+
+    <!-- ===== STEP 2 ===== -->
+    <div class="step-panel" id="step-2">
+      <h2>詳細メニューをお選びください</h2>
+      <p class="panel-lead">
+        複数選択可能。お決めかねの方は何も選ばずに次へお進みいただいても問題ありません（概算は滞在費のみで算出）。
+      </p>
+      <div id="step2-treatments">
+        <!-- estimate.js が描画 -->
+      </div>
+    </div>
+
+    <!-- ===== STEP 3 ===== -->
+    <div class="step-panel" id="step-3">
+      <h2>ご滞在条件</h2>
+      <p class="panel-lead">
+        現時点でのおおよそで結構です。後ほどご相談で調整いたします。
+      </p>
+      <div class="form-grid">
+        <div>
+          <label class="field-label" for="field-nights">滞在日数 <span class="required">*</span></label>
+          <input type="number" id="field-nights" class="field-input" min="1" max="60" value="5">
+          <span class="field-help">泊数</span>
+        </div>
+        <div>
+          <label class="field-label" for="field-people">人数 <span class="required">*</span></label>
+          <input type="number" id="field-people" class="field-input" min="1" max="20" value="2">
+          <span class="field-help">同行ご家族・ご友人含む</span>
+        </div>
+        <div class="full">
+          <label class="field-label">宿のグレード</label>
+          <div class="radio-row" data-field="grade">
+            <label data-value="standard">スタンダード<br><small style="opacity:.6">¥30,000〜 / 泊</small></label>
+            <label data-value="premium">プレミアム<br><small style="opacity:.6">¥80,000〜 / 泊</small></label>
+            <label data-value="luxury">ラグジュアリー<br><small style="opacity:.6">¥200,000〜 / 泊</small></label>
+          </div>
+          <span class="field-help">1名・1泊あたりの目安。お部屋のグレードや宿により変動します。</span>
+        </div>
+        <div class="full">
+          <label class="field-label">ご希望の季節</label>
+          <div class="radio-row" data-field="season">
+            <label data-value="spring">春（4–5月）</label>
+            <label data-value="summer">夏（6–8月）</label>
+            <label data-value="autumn">秋（9–11月）</label>
+            <label data-value="winter">冬（12–3月）</label>
+          </div>
+        </div>
+        <div class="full">
+          <label class="field-label" style="display:flex;align-items:center;gap:12px;cursor:pointer">
+            <input type="checkbox" id="field-family" style="accent-color:var(--gold);width:18px;height:18px">
+            ご家族・ご友人の同伴があり、別途観光・滞在のご手配を希望する
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== STEP 4 ===== -->
+    <div class="step-panel" id="step-4">
+      <h2>ご連絡先</h2>
+      <p class="panel-lead">
+        担当コンシェルジュより 2 営業日以内にご連絡いたします。お預かりした情報は厳重に管理いたします。
+      </p>
+      <div class="form-grid">
+        <div>
+          <label class="field-label" for="field-name">お名前 <span class="required">*</span></label>
+          <input type="text" id="field-name" class="field-input" placeholder="山田 太郎" autocomplete="name">
+        </div>
+        <div>
+          <label class="field-label" for="field-country">国・地域</label>
+          <input type="text" id="field-country" class="field-input" placeholder="日本 / Japan / 中国 等" autocomplete="country-name">
+        </div>
+        <div>
+          <label class="field-label" for="field-email">メールアドレス <span class="required">*</span></label>
+          <input type="email" id="field-email" class="field-input" placeholder="example@example.com" autocomplete="email">
+        </div>
+        <div>
+          <label class="field-label" for="field-phone">電話番号</label>
+          <input type="tel" id="field-phone" class="field-input" placeholder="+81 90 1234 5678" autocomplete="tel">
+        </div>
+        <div>
+          <label class="field-label" for="field-lang">対応希望言語</label>
+          <select id="field-lang" class="field-select">
+            <option value="ja">日本語</option>
+            <option value="en">English</option>
+            <option value="zh">中文</option>
+          </select>
+        </div>
+        <div></div>
+        <div class="full">
+          <label class="field-label" for="field-message">ご質問・ご要望</label>
+          <textarea id="field-message" class="field-textarea" placeholder="お体の状態、ご希望の体験、ご予算上限など、自由にお書きください。"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== STEP 5 ===== -->
+    <div class="step-panel" id="step-5">
+      <h2>ご入力内容のご確認</h2>
+      <p class="panel-lead">
+        ご入力内容と概算金額をご確認の上、「お問い合わせ送信」をお押しください。<br>
+        メールアプリが起動し、ご入力内容を整形した本文が表示されます。
+      </p>
+      <div class="summary" id="step5-summary">
+        <!-- estimate.js が描画 -->
+      </div>
+    </div>
+
+    <!-- ===== Step navigation ===== -->
+    <div class="step-nav">
+      <button type="button" id="btn-prev" class="btn-secondary">← 戻る</button>
+      <div id="step-meta" class="meta"><span class="current">01</span> / 05</div>
+      <button type="button" id="btn-next" class="btn-primary-step">次へ →</button>
+      <button type="button" id="btn-submit" class="btn-primary-step" style="display:none">お問い合わせ送信 →</button>
+    </div>
+  </form>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer" id="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="en">HOKKAIDO SHINTATSU</div>
+      <div class="jp">北海道信達株式会社</div>
+      <div class="addr">
+        〒047-0021 北海道小樽市入船1丁目4番3号<br>
+        TEL <a href="tel:0134310008" style="color:inherit;text-decoration:none">0134-31-0008</a><br>
+        北海道知事登録旅行業 第3-708号
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>SERVICES</h5>
+      <ul>
+        <li><a href="../../#services">ご旅行のご相談</a></li>
+        <li><a href="../../#services">VIP・プライベート旅行</a></li>
+        <li><a href="../">ウェルネス・医療滞在</a></li>
+        <li><a href="../../#services">ビジネス・通訳翻訳</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>WELLNESS</h5>
+      <ul>
+        <li><a href="../#programs">4プログラム</a></li>
+        <li><a href="../#partners">提携医療機関</a></li>
+        <li><a href="../#visa">医療滞在ビザ</a></li>
+        <li><a href="./">概算試算</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>CONTACT</h5>
+      <ul>
+        <li><a href="tel:0134310008">0134-31-0008</a></li>
+        <li><a href="mailto:info@hokkaido-stt.com">info@hokkaido-stt.com</a></li>
+        <li><a href="../#contact">無料相談を申し込む</a></li>
+        <li><a href="#">JP / EN / 中文</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Hokkaido Shintatsu Co., Ltd. All Rights Reserved.</span>
+    <span>CRAFTED IN OTARU, HOKKAIDO</span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* ============================================================
+ * reset.css — リセット & body 既定
+ * ------------------------------------------------------------
+ * body の background / color / font-family は variables.css の
+ * カスタムプロパティを参照するため、必ず variables.css の後に読む。
+ * ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif-jp);
+  font-weight: 300;
+  line-height: 1.9;
+  letter-spacing: .04em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
